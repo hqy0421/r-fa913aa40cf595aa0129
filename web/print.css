@@ -1,0 +1,35 @@
+@page {
+  margin: 14mm;
+}
+body {
+  background: white;
+}
+aside,
+nav,
+button,
+.release-label,
+#notice {
+  display: none;
+}
+.mast {
+  padding-inline: 0;
+  background: white;
+  color: #172f32;
+}
+.mast a,
+.mast span {
+  color: #172f32;
+}
+.shell {
+  display: block;
+  padding: 0;
+}
+.panel, details {
+  break-inside: avoid;
+}
+.scroll {
+  overflow: visible;
+}
+table {
+  font-size: 9pt;
+}

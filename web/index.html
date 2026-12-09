@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ArtifactOrigin · 构建来源台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="/">ArtifactOrigin</a>
+    <span>构建来源台</span>
+    <label class="release-label">目标发布 <select id="release"></select></label>
+  </header>
+  <div class="shell">
+    <aside>
+      <nav aria-label="工作区">
+        <button data-view="library" aria-current="page">构建档案</button>
+        <button data-view="review">合入工作篮</button>
+        <button data-view="history">发布留档</button>
+      </nav>
+      <section class="contract">
+        <h2>当前合同</h2>
+        <div id="contract"></div>
+      </section>
+    </aside>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "format": "origin/manifest@1",
+  "build": "spring-kiosk",
+  "release": "spring",
+  "title": "春季大厅自助台",
+  "chunks": [
+    {
+      "id": "kiosk",
+      "file": "exhibit/kiosk.mjs",
+      "sha256": "acf54cd760fb766532c2c1754de63157f0695ba847dced0f9bf72d4b0afeb2fe",
+      "bytes": 187,
+      "modules": [
+        "kiosk-module"
+      ],
+      "needs": [
+        "labels"
+      ]
+    },
+    {
+      "id": "labels",
+      "file": "exhibit/labels.mjs",
+      "sha256": "810586d59d0a5bce2143e217d033463fbd6ae371af842cf990f7d7b36ab82800",
+      "bytes": 149,
+      "modules": [
+        "labels-module"
+      ],
+      "needs": []
+    }
+  ],
+  "entries": [
+    {
+      "id": "kiosk",
+      "title": "大厅自助台",
+      "chunk": "kiosk",
+      "module": "kiosk-module",
+      "surface": [
+        "welcome"
+      ]
+    }
+  ]
+}

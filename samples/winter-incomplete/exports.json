@@ -1,0 +1,60 @@
+{
+  "format": "origin/exports@1",
+  "build": "winter-incomplete",
+  "modules": [
+    {
+      "id": "map-module",
+      "inputs": [
+        {
+          "path": "exhibit/map.mjs",
+          "rev": "0b8a4d741ae6df54cc8ac6ad0ee8088ac3ca8ed3b6b432500813d69b3f314039"
+        }
+      ],
+      "exports": [
+        {
+          "name": "galleryMap",
+          "source": {
+            "path": "exhibit/map.mjs",
+            "rev": "0b8a4d741ae6df54cc8ac6ad0ee8088ac3ca8ed3b6b432500813d69b3f314039"
+          }
+        }
+      ]
+    },
+    {
+      "id": "palette-module",
+      "inputs": [
+        {
+          "path": "exhibit/palette.mjs",
+          "rev": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "exports": [
+        {
+          "name": "galleryColors",
+          "source": {
+            "path": "exhibit/palette.mjs",
+            "rev": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "labels-module",
+      "inputs": [
+        {
+          "path": "exhibit/labels.mjs",
+          "rev": "e6ed22675a6b5411eaf6ac4da9a5fc0855cd39113b150a06b58667e94d767094"
+        }
+      ],
+      "exports": [
+        {
+          "name": "exhibitNames",
+          "source": {
+            "path": "exhibit/labels.mjs",
+            "rev": "e6ed22675a6b5411eaf6ac4da9a5fc0855cd39113b150a06b58667e94d767094"
+          }
+        }
+      ]
+    }
+  ]
+}

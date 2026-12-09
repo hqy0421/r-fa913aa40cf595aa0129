@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+.local/
+dist/
+node_modules/

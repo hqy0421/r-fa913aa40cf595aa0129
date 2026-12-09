@@ -1,0 +1,47 @@
+{
+  "format": "origin/catalog@1",
+  "builds": [
+    {
+      "id": "winter-main",
+      "directory": "winter-main",
+      "caption": "主馆地图和导览共用展品名称块。"
+    },
+    {
+      "id": "winter-annex",
+      "directory": "winter-annex",
+      "caption": "附馆地图在同一发布中占用同一输出位置。"
+    },
+    {
+      "id": "winter-incomplete",
+      "directory": "winter-incomplete",
+      "caption": "调色模块引用了登记表中缺席的文件修订。"
+    },
+    {
+      "id": "spring-kiosk",
+      "directory": "spring-kiosk",
+      "caption": "春季入口拥有独立发布合同。"
+    }
+  ],
+  "releases": [
+    {
+      "id": "winter",
+      "title": "冬季展馆",
+      "owners": [
+        "venue",
+        "visitor"
+      ],
+      "capacity": 1700,
+      "sequence": 1
+    },
+    {
+      "id": "spring",
+      "title": "春季展馆",
+      "owners": [
+        "venue",
+        "visitor"
+      ],
+      "capacity": 1000,
+      "sequence": 2
+    }
+  ]
+}

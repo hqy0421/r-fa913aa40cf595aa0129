@@ -1,0 +1,24 @@
+{
+  "format": "origin/sources@1",
+  "build": "winter-incomplete",
+  "files": [
+    {
+      "path": "exhibit/map.mjs",
+      "rev": "0b8a4d741ae6df54cc8ac6ad0ee8088ac3ca8ed3b6b432500813d69b3f314039",
+      "owner": "venue",
+      "release": "winter"
+    },
+    {
+      "path": "exhibit/palette.mjs",
+      "rev": "6c620c0a49ead1aaa558bb4ef4a6daf1426c5cdef08f148ded9eaf68c2634fd0",
+      "owner": "venue",
+      "release": "winter"
+    },
+    {
+      "path": "exhibit/labels.mjs",
+      "rev": "e6ed22675a6b5411eaf6ac4da9a5fc0855cd39113b150a06b58667e94d767094",
+      "owner": "visitor",
+      "release": "winter"
+    }
+  ]
+}

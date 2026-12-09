@@ -1,0 +1,52 @@
+{
+  "format": "origin/manifest@1",
+  "build": "winter-annex",
+  "release": "winter",
+  "title": "冬季展馆附馆构建",
+  "chunks": [
+    {
+      "id": "map",
+      "file": "exhibit/map.mjs",
+      "sha256": "fb78c5b6728a67ed6b8bb3da4155dbef873eb9df49b506391178a89886cdb387",
+      "bytes": 332,
+      "modules": [
+        "map-module"
+      ],
+      "needs": [
+        "palette",
+        "labels"
+      ]
+    },
+    {
+      "id": "palette",
+      "file": "exhibit/palette.mjs",
+      "sha256": "2db5b9e20a92766ac74bc76792d1e6c60bad5e6ff7f6be9d862e16d2e590fe16",
+      "bytes": 140,
+      "modules": [
+        "palette-module"
+      ],
+      "needs": []
+    },
+    {
+      "id": "labels",
+      "file": "exhibit/labels.mjs",
+      "sha256": "18563351e26d1f5bf7659a3c036b86229cc5a6abd1724c3b20a4f4f43d31330b",
+      "bytes": 149,
+      "modules": [
+        "labels-module"
+      ],
+      "needs": []
+    }
+  ],
+  "entries": [
+    {
+      "id": "map",
+      "title": "展厅地图",
+      "chunk": "map",
+      "module": "map-module",
+      "surface": [
+        "galleryMap"
+      ]
+    }
+  ]
+}

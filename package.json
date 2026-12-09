@@ -1,0 +1,14 @@
+{
+  "name": "artifact-origin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.4"
+  },
+  "scripts": {
+    "build": "py -3.12 -B scripts/build.py",
+    "test": "py -3.12 -B -m unittest discover -s tests -v && node tests/browser.mjs",
+    "test:browser": "node tests/browser.mjs"
+  }
+}
