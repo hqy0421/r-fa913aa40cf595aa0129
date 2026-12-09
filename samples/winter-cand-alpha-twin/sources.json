@@ -1,0 +1,24 @@
+{
+  "format": "origin/sources@1",
+  "build": "winter-cand-alpha-twin",
+  "files": [
+    {
+      "path": "exhibit/candidates/alpha-map.mjs",
+      "rev": "f04595fe9d73bccfc6c3728ec7a2c34655d18d44544f79dad644000fbf928fcb",
+      "owner": "venue",
+      "release": "winter"
+    },
+    {
+      "path": "exhibit/candidates/alpha-palette.mjs",
+      "rev": "d3db8e1052adfb500bf715f83323d1b036e809ef4aeb132129bacd2c86bf488f",
+      "owner": "venue",
+      "release": "winter"
+    },
+    {
+      "path": "exhibit/labels.mjs",
+      "rev": "e6ed22675a6b5411eaf6ac4da9a5fc0855cd39113b150a06b58667e94d767094",
+      "owner": "visitor",
+      "release": "winter"
+    }
+  ]
+}

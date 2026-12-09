@@ -174,6 +174,28 @@ const actions = {
       announce("工作篮已保存");
     });
   },
+  submitCandidates(primary, backup) {
+    return mutate(async () => {
+      const query = {release: state.release};
+      const current = await request("/api/basket", query);
+      await request("/api/basket", query, {
+        revision: current.basket.revision,
+        candidates: [primary, backup],
+      });
+      state.view = "review";
+      await navigate();
+      const status = state.current?.decision?.status;
+      if (status === "choice-required") {
+        announce("两份候选均通过且内容不一致，请明确择定一份");
+      } else if (status === "none-ready") {
+        announce("两份候选均存在阻断项，不能拼成可发布包");
+      } else if (status === "one-ready") {
+        announce("仅一份候选可独立封包，可直接核准");
+      } else {
+        announce("两份候选预检完成");
+      }
+    });
+  },
   seal() {
     return mutate(async () => {
       const {basket, plan} = state.current;
@@ -181,11 +203,30 @@ const actions = {
         revision: basket.revision,
         stamp: plan.stamp,
       });
-      state.view = "history";
-      await navigate();
-      await actions.receipt(value.edition);
-      announce("已封存版次 " + value.edition);
+      await actions.openEdition(value.edition);
     });
+  },
+  sealCandidate(selector) {
+    return mutate(async () => {
+      const current = state.current;
+      const candidate = current.candidates.find(row => row.id === selector)
+        || current.candidates.find(row => row.candidateId === selector)
+        || current.candidates[Number(selector)];
+      if (!candidate) throw new Error("未找到要核准的候选：" + selector);
+      if (!candidate.ready) throw new Error("该候选证据不齐，不能独立封包");
+      const value = await request("/api/seal", {release: state.release}, {
+        revision: current.basket.revision,
+        stamp: candidate.plan.stamp,
+        choice: candidate.id,
+      });
+      await actions.openEdition(value.edition);
+    });
+  },
+  async openEdition(edition) {
+    state.view = "history";
+    await navigate();
+    await actions.receipt(edition);
+    announce("已封存版次 " + edition);
   },
   refresh: navigate,
   chunk(key) {

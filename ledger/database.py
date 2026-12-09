@@ -9,7 +9,8 @@ SCHEMA = """
 CREATE TABLE IF NOT EXISTS baskets (
     release TEXT PRIMARY KEY,
     revision INTEGER NOT NULL CHECK (revision >= 0),
-    selection TEXT NOT NULL
+    selection TEXT NOT NULL,
+    candidates TEXT
 );
 CREATE TABLE IF NOT EXISTS editions (
     release TEXT NOT NULL,
@@ -71,10 +72,15 @@ class Database:
         self.path.parent.mkdir(exist_ok=True, parents=True)
         with self.connection() as connection:
             version = connection.execute("PRAGMA user_version").fetchone()[0]
-            if version not in (0, 1):
+            if version not in (0, 1, 2):
                 raise ValueError(f"unsupported ledger version {version}")
             connection.executescript(SCHEMA)
-            connection.execute("PRAGMA user_version = 1")
+            columns = {row["name"] for row in connection.execute("PRAGMA table_info(baskets)")}
+            if "candidates" not in columns:
+                # Ledger v1 stored only the flat selection; candidate pairs
+                # are an optional ordered column added in ledger v2.
+                connection.execute("ALTER TABLE baskets ADD COLUMN candidates TEXT")
+            connection.execute("PRAGMA user_version = 2")
 
     @contextmanager
     def connection(self):

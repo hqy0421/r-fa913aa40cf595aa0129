@@ -103,7 +103,7 @@ class Editions:
                     return summary(previous)
                 raise StoreConflict(release, current.revision, "selection already sealed")
             current.check(basket.revision)
-            if current.picks != plan.picks:
+            if not self._selection_allows_plan(current, plan.picks):
                 raise StoreConflict(release, current.revision, "prepared selection differs")
             edition = connection.execute(
                 "SELECT COALESCE(MAX(edition), 0) + 1 FROM editions WHERE release = ?",
@@ -118,7 +118,11 @@ class Editions:
                 ),
             )
             self.record_members(connection, release, edition, package.receipt["members"])
-            write_basket(connection, Basket(release, current.revision + 1, current.picks))
+            # A successful seal advances the basket to exactly the selection
+            # that was packaged.  For a candidate submission this collapses
+            # the two-candidate group to the single approved candidate, so
+            # the reopened basket and later receipts stay consistent.
+            write_basket(connection, Basket(release, current.revision + 1, tuple(plan.picks)))
             row = connection.execute(
                 """
                 SELECT release, edition, revision, created, stamp, checksum, receipt
@@ -127,6 +131,19 @@ class Editions:
                 (release, edition),
             ).fetchone()
             return summary(row)
+
+    @staticmethod
+    def _selection_allows_plan(current: Basket, plan_picks) -> bool:
+        if tuple(current.picks) == tuple(plan_picks):
+            return True
+        # Candidate submission: the sealed plan must be exactly one of the
+        # two independently evaluated candidates.  Cross-candidate mixes are
+        # impossible because each plan contains only its own pick.
+        return (
+            bool(current.candidates)
+            and len(plan_picks) == 1
+            and plan_picks[0] in tuple(current.candidates)
+        )
 
     def usage(self, release, source, revision=None):
         sql = """

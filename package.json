@@ -8,7 +8,8 @@
   },
   "scripts": {
     "build": "py -3.12 -B scripts/build.py",
-    "test": "py -3.12 -B -m unittest discover -s tests -v && node tests/browser.mjs",
-    "test:browser": "node tests/browser.mjs"
+    "test": "py -3.12 -B -m unittest discover -s tests -v && node tests/browser.mjs && node tests/browser-candidates.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:browser:candidates": "node tests/browser-candidates.mjs"
   }
 }

@@ -372,3 +372,65 @@ details[open] > summary {
     width: 100%;
   }
 }
+
+/* Two-candidate submission: one form, two independent verdicts. */
+.candidate-form-note {
+  margin-top: .35rem;
+  line-height: 1.6;
+}
+.field:has(#candidate-primary),
+.field:has(#candidate-backup) {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+#candidate-primary,
+#candidate-backup {
+  width: 100%;
+}
+#candidate-verdict {
+  font-size: .92rem;
+  padding: .3rem .7rem;
+}
+#candidate-decision-reason {
+  line-height: 1.65;
+  margin: .25rem 0 .8rem;
+  color: var(--ink);
+}
+.candidate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(27rem, 100%), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.candidate-card {
+  margin-bottom: 0;
+  border-top: 3px solid #86ac9c;
+  display: flex;
+  flex-direction: column;
+}
+.candidate-card:has(.badge.warn) {
+  border-top-color: #d4ab73;
+}
+.candidate-card h3 {
+  margin-top: 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.candidate-card .row {
+  margin-bottom: .7rem;
+}
+.candidate-card .metrics {
+  margin-bottom: .7rem;
+}
+.candidate-card > .row:last-child {
+  margin-top: auto;
+  padding-top: .85rem;
+}
+.candidate-card .scroll {
+  margin-block: .4rem;
+}
+@media (max-width: 560px) {
+  .candidate-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

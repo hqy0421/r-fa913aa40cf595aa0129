@@ -1,0 +1,42 @@
+{
+  "format": "origin/manifest@1",
+  "build": "winter-cand-gap-labels",
+  "release": "winter",
+  "title": "冬季主馆地图候选 · 缺名称依赖",
+  "chunks": [
+    {
+      "id": "map",
+      "file": "exhibit/map.mjs",
+      "sha256": "485640573c5f4c2fa31759a4f024709ab14a1479e0777ea0afaca210d2a224c2",
+      "bytes": 412,
+      "modules": [
+        "map-module"
+      ],
+      "needs": [
+        "palette",
+        "labels"
+      ]
+    },
+    {
+      "id": "palette",
+      "file": "exhibit/palette.mjs",
+      "sha256": "0ca287abb4596567361d98a8f9dd696562e201c4bc9b24c4680713575ea8f92e",
+      "bytes": 140,
+      "modules": [
+        "palette-module"
+      ],
+      "needs": []
+    }
+  ],
+  "entries": [
+    {
+      "id": "map",
+      "title": "展厅地图",
+      "chunk": "map",
+      "module": "map-module",
+      "surface": [
+        "galleryMap"
+      ]
+    }
+  ]
+}

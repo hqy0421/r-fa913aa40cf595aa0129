@@ -20,6 +20,31 @@
       "id": "spring-kiosk",
       "directory": "spring-kiosk",
       "caption": "春季入口拥有独立发布合同。"
+    },
+    {
+      "id": "winter-cand-alpha",
+      "directory": "winter-cand-alpha",
+      "caption": "主馆同次发布的地图候选甲：证据齐全，独立封包。"
+    },
+    {
+      "id": "winter-cand-beta",
+      "directory": "winter-cand-beta",
+      "caption": "主馆同次发布的地图候选乙：证据齐全，但内容与来源和甲不一致。"
+    },
+    {
+      "id": "winter-cand-alpha-twin",
+      "directory": "winter-cand-alpha-twin",
+      "caption": "候选甲的同内容同来源副本，用于一致候选的自动择定。"
+    },
+    {
+      "id": "winter-cand-gap-palette",
+      "directory": "winter-cand-gap-palette",
+      "caption": "候选缺少调色入口依赖块，不能独立封包。"
+    },
+    {
+      "id": "winter-cand-gap-labels",
+      "directory": "winter-cand-gap-labels",
+      "caption": "候选缺少展品名称入口依赖块，与另一候选缺失项不同。"
     }
   ],
   "releases": [

@@ -1,0 +1,24 @@
+{
+  "format": "origin/sources@1",
+  "build": "winter-cand-beta",
+  "files": [
+    {
+      "path": "exhibit/candidates/beta-map.mjs",
+      "rev": "61f8dd55cf3d4838cfa78afe4887865254698d3b2ac5bfd8bfdc519610f168b2",
+      "owner": "visitor",
+      "release": "winter"
+    },
+    {
+      "path": "exhibit/candidates/beta-palette.mjs",
+      "rev": "a684be63b5df7dcef696f65a8e428ed06807022f52f1b4881ae7a1772c14deb6",
+      "owner": "visitor",
+      "release": "winter"
+    },
+    {
+      "path": "exhibit/labels.mjs",
+      "rev": "e6ed22675a6b5411eaf6ac4da9a5fc0855cd39113b150a06b58667e94d767094",
+      "owner": "visitor",
+      "release": "winter"
+    }
+  ]
+}

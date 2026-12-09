@@ -71,7 +71,14 @@ class Router:
         except StoreConflict as error:
             return Response.problem(409, "conflict", str(error), revision=error.actual)
         except PlanRejected as error:
-            return Response.problem(422, "release-blocked", str(error), plan=error.plan.record())
+            extras = {"plan": error.plan.record()}
+            review = getattr(error, "review", None)
+            if review is not None:
+                extras["review"] = review.record()
+                extras["decision"] = review.decision_record()
+                extras["candidates"] = [verdict.record() for verdict in review.verdicts]
+            code = getattr(error, "problem_code", "release-blocked")
+            return Response.problem(422, code, str(error), **extras)
         except ArchiveError as error:
             return Response.problem(409, "archive", str(error))
 
@@ -88,7 +95,7 @@ class Router:
             return Response.json(desk.chunk(query.name("build"), query.name("chunk")))
         if path == "/api/source":
             return Response.json(desk.source(query.name("build"), query.get("source")))
-        if path == "/api/basket":
+        if path in ("/api/basket", "/api/candidates"):
             return Response.json(desk.current(query.name("release")))
         if path == "/api/history":
             return Response.json(desk.history(query.name("release")))
@@ -133,10 +140,10 @@ class Router:
     def write(self, query, payload):
         if not isinstance(payload, dict):
             raise DocumentError("body", "JSON object required")
-        if query.path == "/api/basket":
+        if query.path in ("/api/basket", "/api/candidates"):
             data = self.desk.selection(query.name("release"), payload)
             return Response.json(data)
-        if query.path == "/api/seal":
+        if query.path in ("/api/seal", "/api/candidate-seal"):
             data = self.desk.seal(query.name("release"), payload)
             return Response.json(data)
         return Response.problem(404, "route", "unknown operation")
